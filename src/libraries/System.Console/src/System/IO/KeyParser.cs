@@ -42,7 +42,9 @@ internal static class KeyParser
             return parsed;
         }
 
-        if (length == 2 && buffer[startIndex] == Escape && buffer[startIndex + 1] != Escape)
+        // Preserve an incomplete CSI prefix. '[' has no ConsoleKey, so treating it
+        // as an Alt chord loses Escape when a read happens to end after ESC [.
+        if (length == 2 && buffer[startIndex] == Escape && buffer[startIndex + 1] is not Escape and not '[')
         {
             startIndex++; // skip the Escape
             return ParseFromSingleChar(buffer[startIndex++], isAlt: true);

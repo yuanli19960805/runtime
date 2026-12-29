@@ -336,6 +336,12 @@ public class KeyParserTests
                 new ConsoleKeyInfo('1', ConsoleKey.D1, false, false, false),
                 new ConsoleKeyInfo('~', default, false, false, false),
             });
+            // A read can end in the middle of a VT sequence, e.g. a bracketed paste marker.
+            yield return ("\e[", new[]
+            {
+                new ConsoleKeyInfo('\e', ConsoleKey.Escape, false, false, false),
+                new ConsoleKeyInfo('[', default, false, false, false),
+            });
             // missing closing tag (tylde):
             yield return ($"\e[24", new[]
             {
